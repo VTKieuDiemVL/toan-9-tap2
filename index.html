@@ -108,6 +108,14 @@ figure.photo img{width:100%;height:302px;object-fit:cover;object-position:center
    dòng (điện thoại/phiếu in), cả công thức xuống dòng thay vì tràn ngang.
    Không đặt overflow để giữ nguyên đường cơ sở thẳng dòng của KaTeX. */
 .fm{display:inline-block;max-width:100%}
+/* Công thức cao (phân số xếp chồng, căn trùm phân số) được chừa khoảng đệm
+   trên/dưới: phân số \dfrac cao hơn dòng chữ nên nếu không đệm, mẫu của
+   dòng trên chạm mũ của dòng dưới (vd chữ a trong c/a dính mũ 2 của (b/2)²
+   ở ý kế tiếp). Đệm nằm trong khối inline-block nên dòng tự giãn ra, đường
+   cơ sở của công thức vẫn thẳng với chữ xung quanh; ngoặc và mũ do KaTeX
+   dựng (\left( \right)^{2}) nên mũ luôn ở góc trên bên phải dấu ngoặc đóng. */
+.fm:has(.mfrac),.fm:has(.frac){padding:.22em 0}
+.sheet .fm:has(.mfrac),.sheet .fm:has(.frac){padding:.14em 0}
 .katex .text,.katex .textit,.katex .textbf{font-family:"LMText","KaTeX_Main",serif}
 .katex svg{width:100%!important;height:inherit!important;background:none!important;border:none!important;border-radius:0!important;margin:0!important;max-width:none!important}
 svg text{font-family:"LMText","KaTeX_Main",serif}
@@ -649,9 +657,9 @@ function parabExFig(curves,title,cap){
    d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(c.a*x*x).toFixed(1)+" "}
   s+='<path d="'+d+'" fill="none" stroke="'+c.color+'" stroke-width="3.5" stroke-linecap="round"/>'});
  curves.forEach(function(c){c.xs.forEach(function(x){var y=c.a*x*x;
-  if(x===0)s+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="5.5" fill="#facc15" stroke="#081020" stroke-width="2"/>';
-  else if(c.marker==="rect")s+='<rect x="'+(X(x)-5)+'" y="'+(Y(y)-5)+'" width="10" height="10" fill="#fff" stroke="'+c.color+'" stroke-width="2.5"/>';
-  else s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5.5" fill="#fff" stroke="'+c.color+'" stroke-width="2.5"/>'})});
+  if(x===0)s+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="4" fill="#facc15" stroke="#081020" stroke-width="1.6"/>';
+  else if(c.marker==="rect")s+='<rect x="'+(X(x)-3.75)+'" y="'+(Y(y)-3.75)+'" width="7.5" height="7.5" fill="#fff" stroke="'+c.color+'" stroke-width="2"/>';
+  else s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.8" fill="#fff" stroke="'+c.color+'" stroke-width="2"/>'})});
  s+=T(X(0)-11,Y(0)+(labAbove?-14:27),"O",19,"#facc15","middle","bold");
  s+=T(X(xmax)-4,Y(0)+(labAbove?27:-14),"x",19,"#94a3b8","end");
  s+=T(X(0)+17,Y(ymax)+16,"y",19,"#94a3b8");
@@ -1421,8 +1429,8 @@ theory:`
 <path d="M287.9 98.9 A38 38 0 0 0 328.9 97.1" fill="none" stroke="#4ade80" stroke-width="3"/>
 <path d="M281.9 232.7 A42 42 0 0 0 358.1 232.7" fill="none" stroke="#fcd34d" stroke-width="3"/>
 <path d="M271 237.7 A54 54 0 0 0 369 237.7" fill="none" stroke="#fcd34d" stroke-width="3"/>
-<circle cx="307" cy="66" r="5" fill="#fff"/><circle cx="184" cy="278" r="5" fill="#fff"/>
-<circle cx="456" cy="278" r="5" fill="#fff"/><circle cx="320" cy="215" r="5" fill="#facc15"/>
+<circle cx="307" cy="66" r="3.8" fill="#fff"/><circle cx="184" cy="278" r="3.8" fill="#fff"/>
+<circle cx="456" cy="278" r="3.8" fill="#fff"/><circle cx="320" cy="215" r="3.8" fill="#facc15"/>
 <text x="300" y="48" fill="#fff" font-size="24">A</text>
 <text x="158" y="292" fill="#fff" font-size="24">B</text>
 <text x="466" y="292" fill="#fff" font-size="24">C</text>
@@ -1567,9 +1575,9 @@ theory:`
 <path d="M220.8 304.1 A24 24 0 0 0 200.2 277.2" fill="none" stroke="#a78bfa" stroke-width="3"/>
 <path d="M227.7 305.1 A31 31 0 0 0 201.2 270.3" fill="none" stroke="#a78bfa" stroke-width="3"/>
 <path d="M234.6 306.0 A38 38 0 0 0 202.1 263.4" fill="none" stroke="#a78bfa" stroke-width="3"/>
-<circle cx="224" cy="100" r="5" fill="#fff"/><circle cx="435" cy="119" r="5" fill="#fff"/>
-<circle cx="416" cy="330" r="5" fill="#fff"/><circle cx="197" cy="301" r="5" fill="#fff"/>
-<circle cx="320" cy="215" r="5" fill="#facc15"/>
+<circle cx="224" cy="100" r="3.8" fill="#fff"/><circle cx="435" cy="119" r="3.8" fill="#fff"/>
+<circle cx="416" cy="330" r="3.8" fill="#fff"/><circle cx="197" cy="301" r="3.8" fill="#fff"/>
+<circle cx="320" cy="215" r="3.8" fill="#facc15"/>
 <text x="205" y="88" fill="#fff" font-size="24">A</text>
 <text x="448" y="116" fill="#fff" font-size="24">B</text>
 <text x="428" y="352" fill="#fff" font-size="24">C</text>
@@ -4763,7 +4771,15 @@ function sTxt(x,y,s,size,fill,anchor,weight){
  return fo.replace("<foreignObject ","<foreignObject"+data+" ");
 }
 function sLine(x1,y1,x2,y2,color,w,dash,op){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||"#94a3b8")+'" stroke-width="'+(w||2.5)+'"'+(dash?' stroke-dasharray="7 6"':"")+(op!==undefined&&op!==null?' opacity="'+op+'"':"")+'/>'}
-function sDot(x,y,r,fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||5)+'" fill="'+(fill||"#fff")+'"/>'}
+/* Chuẩn chấm điểm nhỏ gọn (Diem chốt 2026-12-20): chấm chính r 3,8,
+   chấm nhấn trên đồ thị/trục số 4,4–4,9, đầu mút quãng đường 6,5, chấm
+   phụ 3,0–3,4. Tâm giữ nguyên toạ độ điểm; phiếu in/Word vẫn thêm viền
+   đen (svgForPrint) nên in đen trắng còn rõ. r từ 11 là vật thể (vật rơi),
+   không phải chấm điểm, giữ nguyên. */
+function sDot(x,y,r,fill){
+ r=r||5;
+ var rr=r>=11?r:r>=8.5?6.5:r>=6.8?4.9:r>=5.8?4.4:r>=4.8?3.8:r>=3.8?3.4:3;
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+(fill||"#fff")+'"/>' }
 /* Cung kí hiệu góc tại đỉnh V giữa hai cạnh VP và VQ; số đo đặt trên
    tia phân giác, trong góc, cách đều hai cạnh, không đè nét vẽ. */
 function sAng(V,P,Q,r,color,n){ /* n: số cung đồng tâm; góc bằng nhau cùng n+màu, góc không bằng nhau khác n */
@@ -6917,7 +6933,10 @@ function angArc(ctx,V,P,Q,r,color,n){ /* n: số cung đồng tâm, cùng chuẩ
  var d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
  ctx.strokeStyle=color||"#fcd34d";ctx.lineWidth=2.8;
  for(var k=0;k<(n||1);k++){ctx.beginPath();ctx.arc(V[0],V[1],r-((n||1)-1-k)*8,a1,a1+d,d<0);ctx.stroke()}}
-function dot(ctx,x,y,r,c){ctx.fillStyle=c||"#facc15";ctx.beginPath();ctx.arc(x,y,r||6,0,7);ctx.fill();ctx.strokeStyle="#081426";ctx.lineWidth=2;ctx.stroke()}
+/* Chấm điểm mô phỏng cùng chuẩn nhỏ gọn với sDot: thường 4,0–4,6,
+   điểm nhấn/kéo được 5,2–5,8, viền tối 1,6. Vùng chạm để kéo không đổi. */
+function dot(ctx,x,y,r,c){r=r||6;var rr=r>=7.5?5.8:r>=6.5?5.2:r>=5.5?4.6:r>=4.8?4:3.6;
+ ctx.fillStyle=c||"#facc15";ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill();ctx.strokeStyle="#081426";ctx.lineWidth=1.6;ctx.stroke()}
 function labParts(ctx,t,size,bold){
  /* Chia nhãn thành phần chữ và dấu phẩy điểm kèm bề rộng thật: dấu
     phẩy lấy nét KaTeX_Main thu 0,78 cỡ chữ (phông serif dự phòng mỗi
@@ -7588,10 +7607,94 @@ function shuffleExam(L){
  function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
  L.quiz.forEach(function(q){var correct=q.opts[q.ans];shuf(q.opts);q.ans=q.opts.indexOf(correct)});
  shuf(L.quiz);
- if(L.ds&&L.ds.items)shuf(L.ds.items);
+ /* Không trộn thứ tự bốn ý Đúng – Sai: lời giải ghi theo a) b) c) d) nên trộn sẽ làm lời giải lệch ý. */
 }
 var _go=go;
 go=function(id,tab){_go(id,tab);var L=lessonById(id);if(L&&L.exam)bindExam(L)};
+/* ===== Cân bằng Đúng – Sai 20/12/2026 =====
+   Toàn trang trước đây có 131 ý Đúng / 81 ý Sai, riêng ý a) đúng tới
+   50/53 câu nên học sinh đoán "Đúng" là có lợi. Hai mươi lăm ý Đúng
+   được viết lại thành ý Sai có nội dung thật, chủ yếu là lỗi học sinh
+   hay mắc (quên chia cho a trong Viète, nhầm góc trong với góc ở tâm,
+   nhầm tần số với tần số tương đối, tâm ngoại tiếp với tâm nội tiếp,
+   quay tam giác vuông quanh cạnh huyền...), giữ nguyên phạm vi bài và
+   mức độ của ý cũ; lời giải của các câu này được viết lại đủ a) b) c) d).
+   Sau khi cân bằng: 106 Đúng / 106 Sai; bài học và ôn chương 64/64,
+   10 đề giữa kì 20/20, 10 đề cuối kì cùng đề tổng hợp 22/22; bốn vị trí
+   a, b, c, d lần lượt đúng 27, 26, 27, 26 trên 53 câu, sau khi đổi
+   thứ tự ý ở 16 câu vốn chung một dãy đáp án (các đề giữa kì trước đây
+   đều là Đúng-Đúng-Sai-Đúng, luyện tập chung và cuối chương đều là
+   Đúng-Sai-Đúng-Sai); lời giải ghi theo a) b) c) d) được xếp lại theo. Số ý đúng trong
+   một câu không cố định: 6 câu có 3 ý đúng, 41 câu có 2, 6 câu chỉ có 1,
+   để học sinh không suy ra được đáp án từ số ý đã chọn. */
+(function(){
+ var F={
+ "bai18":[0,`<span class="fm">M</span> và điểm <span class="fm">(4;−4)</span> đối xứng nhau qua trục hoành.`,
+  `a) Sai — hai điểm có hoành độ đối nhau và tung độ bằng nhau nên đối xứng nhau qua trục tung <span class="fm">Oy</span>, không phải trục hoành. b) Đúng — <span class="fm">a &lt; 0</span> nên hàm số nghịch biến khi <span class="fm">x &gt; 0</span>. c) Sai — đỉnh <span class="fm">(0;0)</span> có tung độ <span class="fm">0</span>. d) Đúng — tung độ của <span class="fm">N</span> là <span class="fm">−1</span>, lớn hơn tung độ <span class="fm">−4</span> của <span class="fm">M</span>.`],
+ "bai19":[0,`Chia hai vế của phương trình cho 3, ta được <span class="fm">x<sup>2</sup> − 12x + 9 = 0</span>.`,
+  `a) Sai — phải chia mọi hệ số cho 3, ta được <span class="fm">x<sup>2</sup> − 4x + 3 = 0</span>. b) Đúng — <span class="fm">27 − 36 + 9 = 0</span>. c) Sai — <span class="fm">Δ = (−12)<sup>2</sup> − 4·3·9 = 36</span>. d) Sai — hai nghiệm là 1 và 3, đều dương.`],
+ "bai20":[0,`<span class="fm">x<sub>1</sub> + x<sub>2</sub> = 10</span>.`,
+  `a) Sai — theo định lí Viète, <span class="fm">x<sub>1</sub> + x<sub>2</sub> = −{{b/a}} = {{10/2}} = 5</span>; số 10 là <span class="fm">−b</span>, chưa chia cho <span class="fm">a</span>. b) Đúng — <span class="fm">x<sub>1</sub>x<sub>2</sub> = {{c/a}} = {{12/2}} = 6</span>. c) Sai — tổng và tích đều dương nên hai nghiệm cùng dương. d) Đúng — <span class="fm">{{1/x<sub>1</sub>}} + {{1/x<sub>2</sub>}} = {{x<sub>1</sub>+x<sub>2</sub>/x<sub>1</sub>x<sub>2</sub>}} = {{5/6}}</span>.`],
+ "bai22":[0,`Số hộ có 4 nhân khẩu chiếm 18% số hộ được điều tra.`,
+  `a) Sai — 18 là tần số, không phải tỉ lệ; cỡ mẫu là <span class="fm">8 + 14 + 18 + 12 + 8 = 60</span> nên tỉ lệ là <span class="fm">{{18/60}} = 30%</span>. b) Đúng — số nhân khẩu nhận 5 giá trị 2; 3; 4; 5; 6. c) Sai — tần số của giá trị 4 là 18. d) Đúng — <span class="fm">18 + 12 + 8 = 38</span> hộ.`],
+ "bai23":[0,`Nếu khảo sát thêm 100 học sinh khác thì chắc chắn có đúng 40 học sinh chọn bóng đá.`,
+  `a) Sai — 40% là tần số tương đối trong mẫu 50 học sinh đã khảo sát; mẫu khác cho kết quả khác, không bảo đảm đúng 40 em. b) Sai — tần số tương đối của cầu lông là <span class="fm">{{15/50}} = 30%</span>. c) Đúng — bóng đá có tần số 20, lớn nhất. d) Đúng — <span class="fm">{{20/80}} = 25%</span>.`],
+ "bai24":[0,`Giá trị đại diện của nhóm <span class="fm">[20;30)</span> là 20 phút.`,
+  `a) Sai — giá trị đại diện là trung điểm hai đầu mút, bằng <span class="fm">{{20+30/2}} = 25</span> phút. b) Sai — <span class="fm">{{12/40}} = 30%</span>. c) Đúng — <span class="fm">4 + 12 = 16</span> học sinh. d) Đúng — <span class="fm">{{16+8/40}} = {{24/40}} = 60%</span>.`],
+ "bai26":[0,`Xác suất xuất hiện mặt có số chấm là số nguyên tố bằng <span class="fm">{{2/3}}</span>.`,
+  `a) Sai — các mặt nguyên tố là 2; 3; 5 nên <span class="fm">P = {{3/6}} = {{1/2}}</span>. b) Đúng — các mặt 5; 6 nên <span class="fm">P = {{2/6}} = {{1/3}}</span>. c) Sai — biến cố không thể, xác suất bằng 0. d) Đúng — biến cố chắc chắn, xác suất bằng 1.`],
+ "bai28":[1,`<span class="fm">O</span> cách đều ba cạnh của tam giác <span class="fm">ABC</span>.`,
+  `a) Đúng — <span class="fm">BC = <span class="sqrt"><span class="rad">9<sup>2</sup>+12<sup>2</sup></span></span> = 15</span> cm, <span class="fm">R = {{BC/2}} = 7,5</span> cm. b) Sai — <span class="fm">O</span> là tâm ngoại tiếp nên cách đều ba đỉnh; điểm cách đều ba cạnh là tâm nội tiếp <span class="fm">I</span>. c) Đúng — <span class="fm">r = {{AB+AC−BC/2}} = 3</span> cm. d) Sai — <span class="fm">I</span> là giao điểm ba đường phân giác; trung điểm của <span class="fm">BC</span> là <span class="fm">O</span>.`],
+ "bai29":[0,`<span class="fm"><span class="ang">A</span> = <span class="ang">C</span></span> vì hai góc cùng chắn dây <span class="fm">BD</span>.`,
+  `a) Sai — <span class="fm">A</span> và <span class="fm">C</span> là hai góc đối diện, chắn hai cung <span class="fm">BD</span> khác nhau nên bù nhau: <span class="fm"><span class="ang">C</span> = 180° − 85° = 95°</span>. b) Đúng — <span class="fm"><span class="ang">D</span> = 180° − 95° = 85°</span>. c) Đúng — góc ngoài tại <span class="fm">A</span> bằng góc trong đối diện <span class="fm"><span class="ang">C</span></span>. d) Sai — tổng hai góc kề bằng <span class="fm">180°</span> không suy ra <span class="fm">AB</span> là đường kính.`],
+ "bai32":[0,`Tỉ số diện tích mặt cầu nhỏ và mặt cầu lớn bằng <span class="fm">{{1/2}}</span>, đúng bằng tỉ số hai bán kính.`,
+  `a) Sai — diện tích mặt cầu tỉ lệ với bình phương bán kính nên tỉ số là <span class="fm">({{3/6}})<sup>2</sup> = {{1/4}}</span>. b) Đúng — thể tích tỉ lệ với lập phương bán kính: <span class="fm">({{1/2}})<sup>3</sup> = {{1/8}}</span>. c) Đúng — <span class="fm">{{4/3}}π·3<sup>3</sup> + {{4/3}}π·6<sup>3</sup> = 36π + 288π = 324π</span> cm³. d) Sai — tổng đúng là <span class="fm">4π·3<sup>2</sup> + 4π·6<sup>2</sup> = 180π</span> cm².`],
+ "ltc7":[0,`Trong biểu đồ cột tần số, cột điểm 10 cao nhất vì 10 là điểm cao nhất.`,
+  `a) Sai — chiều cao cột theo tần số, không theo giá trị; điểm 9 có tần số 12 nên cột của nó cao nhất. b) Sai — điểm 10 chiếm <span class="fm">{{8/30}}</span>, khoảng 26,7%. c) Đúng — <span class="fm">8 + 12 = 20</span> viên. d) Sai — tổng các tần số tương đối bằng 100%.`],
+ "ltc9b":[0,`Mỗi góc trong của lục giác đều bằng <span class="fm">60°</span>.`,
+  `a) Sai — <span class="fm">60°</span> là góc ở tâm <span class="fm"><span class="ang">AOB</span></span> chắn một cạnh; mỗi góc trong bằng <span class="fm">120°</span>. b) Đúng — <span class="fm">OA = OB</span> và <span class="fm"><span class="ang">AOB</span> = 60°</span>. c) Sai — <span class="fm">AD</span> là đường kính, dài gấp đôi cạnh lục giác. d) Sai — góc quay giữ nguyên lục giác phải là bội của <span class="fm">60°</span>.`],
+ "tn3":[0,`Excel tự kiểm tra và sửa mọi số liệu nhập sai trong bảng dữ liệu thô.`,
+  `a) Sai — Pivot Table chỉ đếm tần số từ dữ liệu đã nhập; số liệu nhập sai vẫn cho bảng sai nên phải rà soát dữ liệu thô trước. b) Sai — luôn kiểm tra tổng các tần số tương đối bằng 100%. c) Đúng — biểu đồ hình quạt biểu diễn tỉ lệ các phần trong toàn thể. d) Sai — 170 thuộc nhóm <span class="fm">[170; 175)</span> vì đầu phải của nhóm <span class="fm">[165; 170)</span> không được lấy.`],
+ "degk2-1":[0,`Hàm số đồng biến khi <span class="fm">x &gt; 0</span>.`,
+  `a) Sai — <span class="fm">a = −2 &lt; 0</span> nên hàm số nghịch biến khi <span class="fm">x &gt; 0</span>, đồng biến khi <span class="fm">x &lt; 0</span>. b) Đúng — đỉnh của <span class="fm">y = ax<sup>2</sup></span> luôn là gốc toạ độ. c) Sai — khi <span class="fm">x = 1</span> thì <span class="fm">y = −2</span>. d) Sai — trục đối xứng là <span class="fm">Oy</span>.`],
+ "degk2-2":[0,`Biệt thức <span class="fm">Δ = 1</span> nên phương trình có nghiệm kép.`,
+  `a) Sai — <span class="fm">Δ = 1 &gt; 0</span> nên phương trình có hai nghiệm phân biệt; nghiệm kép ứng với <span class="fm">Δ = 0</span>. b) Đúng — theo định lí Viète. c) Sai — tích hai nghiệm bằng <span class="fm">6</span>. d) Đúng — <span class="fm">(x<sub>1</sub> + x<sub>2</sub>)<sup>2</sup> − 2x<sub>1</sub>x<sub>2</sub> = 25 − 12 = 13</span>.`],
+ "degk2-3":[0,`Số học sinh đạt dưới 8 điểm ít hơn số học sinh đạt từ 8 điểm trở lên.`,
+  `a) Sai — dưới 8 điểm có <span class="fm">4 + 9 = 13</span> học sinh, từ 8 điểm trở lên chỉ có <span class="fm">6 + 3 = 9</span> học sinh. b) Đúng — tần số 9 là lớn nhất. c) Sai — chỉ có 9 học sinh. d) Đúng — <span class="fm">4 &gt; 3</span>.`],
+ "degk2-4":[0,`Góc ở tâm của hình quạt xe đạp bằng <span class="fm">40°</span>.`,
+  `a) Sai — 40% là tỉ lệ, không phải số đo góc; góc quạt bằng <span class="fm">40%·360° = 144°</span>. b) Đúng — <span class="fm">30%·360° = 108°</span>. c) Sai — <span class="fm">20% &lt; 30%</span>. d) Đúng — <span class="fm">40% + 20% = 60%</span>.`],
+ "degk2-5":[0,`Đường chéo đi qua tâm <span class="fm">O</span> dài gấp ba cạnh của lục giác.`,
+  `a) Sai — cạnh lục giác đều bằng bán kính đường tròn ngoại tiếp, còn đường chéo qua tâm là đường kính nên chỉ gấp đôi cạnh. b) Đúng — <span class="fm">{{360°/6}} = 60°</span>. c) Sai — góc quay phải là bội của <span class="fm">60°</span>. d) Đúng — số trục đối xứng bằng số cạnh.`],
+ "degk2-6":[0,`Khi <span class="fm">m = 0</span>, phương trình có nghiệm kép <span class="fm">x = 0</span>.`,
+  `a) Sai — <span class="fm">x<sup>2</sup> − 4x = x(x − 4) = 0</span> cho hai nghiệm phân biệt 0 và 4. b) Đúng — <span class="fm">(x − 2)<sup>2</sup> = 0</span>. c) Sai — <span class="fm">Δ = 16 − 20 &lt; 0</span> nên phương trình vô nghiệm. d) Đúng — theo định lí Viète, tổng hai nghiệm là 4.`],
+ "degk2-7":[0,`Điều kiện của ẩn là <span class="fm">x &gt; 8</span>.`,
+  `a) Sai — năng suất dự định chỉ cần dương, điều kiện là <span class="fm">x &gt; 0</span>; số 8 là phần năng suất tăng thêm, không phải mốc so sánh. b) Đúng — năng suất thực tế là <span class="fm">x + 8</span> sản phẩm/ngày. c) Sai — thời gian dự định dài hơn nên phương trình là <span class="fm">{{240/x}} − {{240/x + 8}} = 1</span>. d) Đúng — giải phương trình được <span class="fm">x = 40</span> (nghiệm dương).`],
+ "degk2-8":[0,`Số học sinh đạt điểm 8 và điểm 9 gộp lại nhiều hơn số học sinh đạt điểm 7.`,
+  `a) Sai — hai phía bằng nhau: <span class="fm">15 + 10 = 25</span>, đúng bằng tần số <span class="fm">50 − 15 − 10 = 25</span> của điểm 7. b) Đúng — <span class="fm">{{15/50}} = 30%</span>. c) Sai — <span class="fm">20%·360° = 72°</span>. d) Đúng — <span class="fm">{{25/50}} = 50%</span>.`],
+ "degk2-10":[0,`Tâm <span class="fm">O</span> cách đều các cạnh nhưng không cách đều các đỉnh của đa giác.`,
+  `a) Sai — tâm của đa giác đều cách đều cả các đỉnh lẫn các cạnh. b) Đúng — <span class="fm">{{360°/8}} = 45°</span>. c) Đúng — <span class="fm">90°</span> là bội của <span class="fm">45°</span>. d) Sai — đa giác đều 8 cạnh có 8 trục đối xứng.`],
+ "dehk2-4":[0,`Có 8 học sinh mượn không quá 4 quyển sách.`,
+  `a) Sai — 8 chỉ là tần số của giá trị 4; mượn không quá 4 quyển gồm cả giá trị 3, tức <span class="fm">3 + 8 = 11</span> học sinh. b) Sai — các giá trị khác nhau là 3; 4; 5; 6; 7; 8, gồm 6 giá trị. c) Đúng — đếm trong dãy, giá trị 5 xuất hiện 9 lần. d) Đúng — <span class="fm">6 + 3 + 1 = 10</span> học sinh.<table class="data"><tr><th>Giá trị</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>Tần số</th><td>3</td><td>8</td><td>9</td><td>6</td><td>3</td><td>1</td></tr></table>`],
+ "dehk2-5":[0,`Biến cố &quot;tổng số chấm bằng 6&quot; và biến cố &quot;tổng số chấm bằng 7&quot; có cùng số phần tử.`,
+  `a) Sai — tổng bằng 6 có 5 cặp là <span class="fm">(1;5), (2;4), (3;3), (4;2), (5;1)</span>, còn tổng bằng 7 có 6 cặp. b) Đúng — tổng lẻ khi hai mặt khác tính chẵn lẻ, có <span class="fm">3·3 + 3·3 = 18</span> cặp. c) Sai — hai mặt giống nhau gồm <span class="fm">(1;1), (2;2), (3;3), (4;4), (5;5), (6;6)</span>, tức 6 phần tử. d) Đúng — số lớn hơn bằng 2; 3; 5 lần lượt có 3; 5; 9 cặp, tổng cộng 17 cặp.`],
+ "dehk2-7":[0,`Quay một tam giác vuông một vòng quanh cạnh huyền ta được một hình nón.`,
+  `a) Sai — quay quanh cạnh huyền được hai hình nón chung một đáy; muốn được một hình nón phải quay quanh một cạnh góc vuông. b) Sai — đoạn nối đỉnh với tâm đáy là chiều cao; đường sinh nối đỉnh với một điểm trên đường tròn đáy. c) Đúng — mặt cắt qua trục là tam giác cân có hai cạnh bên là hai đường sinh. d) Sai — diện tích xung quanh là <span class="fm">πrl</span>, không phải <span class="fm">2πrl</span>.`]
+ };
+ Object.keys(F).forEach(function(id){
+  var L=lessonById(id); if(!L||!L.ds) return;
+  var f=F[id], it=L.ds.items[f[0]];
+  it.t=f[1]; it.d=false; L.ds.why=f[2];
+ });
+ var P={"degk2-2": [3, 1, 0, 2], "degk2-3": [3, 2, 0, 1], "degk2-4": [0, 3, 1, 2], "degk2-5": [2, 0, 3, 1], "degk2-6": [3, 1, 0, 2], "degk2-8": [2, 3, 0, 1], "degk2-10": [2, 3, 1, 0], "ltc6b": [2, 0, 1, 3], "btc7": [3, 2, 0, 1], "ltc8": [0, 1, 3, 2], "btc10": [3, 1, 2, 0], "tn1": [1, 3, 2, 0], "tn4": [0, 1, 3, 2], "oncuoinam": [3, 0, 1, 2], "bai22": [2, 0, 3, 1], "bai26": [1, 0, 2, 3]};
+ Object.keys(P).forEach(function(id){
+  var L=lessonById(id); if(!L||!L.ds) return;
+  var p=P[id], items=L.ds.items.slice();
+  L.ds.items=p.map(function(j){return items[j]});
+  var m=String(L.ds.why||"").match(/^a\) ([\s\S]*?) b\) ([\s\S]*?) c\) ([\s\S]*?) d\) ([\s\S]*)$/);
+  if(m){var seg=[m[1],m[2],m[3],m[4]];
+   L.ds.why=p.map(function(j,k){return "abcd"[k]+") "+seg[j]}).join(" ")}
+ });
+})();
 loadProgress();buildTOC();initChrome();go("home");
 
 
